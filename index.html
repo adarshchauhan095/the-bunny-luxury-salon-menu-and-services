@@ -1915,6 +1915,391 @@
                 transition: none !important;
             }
         }
+
+        /* =========================================================
+           Training Program Modal & Floating Re-open Trigger
+           ========================================================= */
+        .training-fab {
+            position: fixed;
+            right: 18px;
+            bottom: 24px;
+            z-index: 1150;
+            background: linear-gradient(135deg, var(--pine-green), #127a52);
+            color: #fff;
+            border: 1.5px solid rgba(229, 190, 101, 0.75);
+            border-radius: var(--radius-full);
+            padding: 11px 18px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 28px rgba(13, 92, 62, 0.36);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .training-fab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 34px rgba(13, 92, 62, 0.45);
+        }
+
+        .training-fab .fab-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffd54f;
+            box-shadow: 0 0 8px #ffd54f;
+        }
+
+        @media (max-width: 768px) {
+            .training-fab {
+                bottom: 84px;
+                right: 12px;
+                padding: 9px 14px;
+                font-size: 0.68rem;
+            }
+        }
+
+        .training-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 15, 18, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .training-modal-backdrop.is-open {
+            display: flex;
+            animation: trainingFadeIn 0.28s ease-out;
+        }
+
+        @keyframes trainingFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .training-modal-dialog {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            max-height: 92dvh;
+            overflow-y: auto;
+            background: var(--cream);
+            border: 1.5px solid var(--gold);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
+            overflow-x: hidden;
+            animation: trainingSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes trainingSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .training-modal-header {
+            background: linear-gradient(135deg, #740b1e 0%, #b3263e 55%, #0d5c3e 100%);
+            color: #fff;
+            padding: 22px 46px 18px 22px;
+            position: relative;
+            border-bottom: 2px solid var(--gold-bright);
+        }
+
+        .training-modal-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 215, 100, 0.55);
+            color: #ffe8a3;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 4px 11px;
+            border-radius: var(--radius-full);
+            margin-bottom: 8px;
+        }
+
+        .training-modal-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.12rem, 3.6vw, 1.42rem);
+            line-height: 1.28;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .training-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .training-modal-close:hover {
+            background: rgba(255, 255, 255, 0.32);
+            transform: rotate(90deg);
+        }
+
+        .training-modal-body {
+            padding: 20px 22px 22px;
+        }
+
+        .training-intro {
+            font-size: 0.84rem;
+            color: var(--ink-soft);
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        .training-perks-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--red-deep);
+            margin-bottom: 8px;
+        }
+
+        .training-perks {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .training-perks li {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-left: 3.5px solid var(--pine-green);
+            border-radius: var(--radius-sm);
+            padding: 9px 12px;
+            font-size: 0.8rem;
+            color: var(--ink);
+            line-height: 1.45;
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+        }
+
+        .training-perks li i {
+            color: var(--pine-green);
+            margin-top: 3px;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+
+        .training-perks li strong {
+            color: var(--red-deep);
+        }
+
+        .training-seats-note {
+            background: var(--gold-light);
+            border: 1px dashed var(--gold);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #6b4b10;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .training-form {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .training-form-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--red-deep);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .training-field {
+            margin-bottom: 12px;
+        }
+
+        .training-field label {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--ink-soft);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .training-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--ink);
+            background: #fffdfb;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .training-input:focus {
+            outline: none;
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px rgba(179, 38, 62, 0.12);
+        }
+
+        .experience-toggle-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .exp-option {
+            position: relative;
+        }
+
+        .exp-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .exp-option span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 12px;
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius-sm);
+            background: #fffdfb;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink-soft);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .exp-option input[type="radio"]:checked + span {
+            background: var(--red-light);
+            border-color: var(--red);
+            color: var(--red-deep);
+            box-shadow: 0 3px 10px rgba(179, 38, 62, 0.14);
+        }
+
+        .exp-option input[type="radio"]:focus-visible + span {
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .training-form-error {
+            display: none;
+            color: var(--red-deep);
+            background: var(--red-light);
+            border: 1px solid #f5c2cb;
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .training-form-error.is-visible {
+            display: block;
+        }
+
+        .training-submit-btn {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, #1ea952, #25D366);
+            color: #fff;
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            min-height: 46px;
+        }
+
+        .training-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(37, 211, 102, 0.38);
+        }
+
+        .training-modal-footer-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            font-size: 0.74rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+
+        .training-call-link {
+            color: var(--red);
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .training-modal-header {
+                padding: 18px 42px 14px 16px;
+            }
+
+            .training-modal-body {
+                padding: 14px 14px 18px;
+            }
+
+            .training-form {
+                padding: 14px 12px;
+            }
+        }
     </style>
 </head>
 
@@ -2816,6 +3201,99 @@
         </a>
     </nav>
 
+    <!-- Floating Trigger to Reopen Free Training Program Dialog -->
+    <button type="button" class="training-fab" id="openTrainingModalBtn" aria-label="Open Free 3-Month Hair and Beauty Training Program">
+        <span class="fab-dot blink" aria-hidden="true"></span>
+        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+        <span>Free Training + Job</span>
+    </button>
+
+    <!-- Free 3-Month Training Program Dialog Box -->
+    <div class="training-modal-backdrop" id="trainingModal" role="dialog" aria-modal="true" aria-labelledby="trainingModalTitle" aria-hidden="true">
+        <div class="training-modal-dialog">
+            <div class="training-modal-header">
+                <span class="training-modal-pill">
+                    <i class="fa-solid fa-sparkles" aria-hidden="true"></i> Golden Career Opportunity • Sector 70 Mohali
+                </span>
+                <h2 id="trainingModalTitle">FREE 3-Month Hair &amp; Beauty Salon Training + Paid Job Opportunity! ✨</h2>
+                <button type="button" class="training-modal-close" id="closeTrainingModalBtn" aria-label="Close training program dialog">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="training-modal-body">
+                <p class="training-intro">
+                    Kya aap Hair Dressing ya Beauty industry mein apna career banana chahte hain? <strong>The Bunny Luxury Hair &amp; Beauty Studio</strong> lekar aaya hai ek golden opportunity—chahe aap bilkul <strong>fresher</strong> hon ya thoda <strong>experience</strong> rakhte hon! Beauty world mein nayi skills seekhein aur apna future banayein.
+                </p>
+
+                <p class="training-perks-title">Is Program Mein Kya Milega?</p>
+                <ul class="training-perks">
+                    <li>
+                        <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+                        <span><strong>100% Free Training (First 3 Months):</strong> Hamare senior experts se direct hands-on practical training seekhein (Hair Cutting, Styling, Chemical Treatments, Skin &amp; Beauty Services).</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                        <span><strong>Official Training Certificate:</strong> 3 mahine ki training poori karne par aapko ek recognized Training Certificate milega.</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                        <span><strong>Paid Job Opportunity:</strong> Training ke baad ek chhota sa skill test hoga—test clear karne par aapko aapki specialty service ke hisaab se hamare salon mein hi Paid Professional Staff ke roop mein hire kiya jayega!</span>
+                    </li>
+                </ul>
+
+                <div class="training-seats-note">
+                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+                    <span>Limited seats available hain taaki har trainee par poora dhyan diya ja sake.</span>
+                </div>
+
+                <form class="training-form" id="trainingApplicationForm" novalidate>
+                    <div class="training-form-title">Apply Now via WhatsApp</div>
+
+                    <div class="training-field">
+                        <label for="traineeName">Your Full Name *</label>
+                        <input type="text" id="traineeName" name="traineeName" class="training-input"
+                            placeholder="Apna naam likhein (e.g. Priya Sharma)" autocomplete="name" required>
+                    </div>
+
+                    <div class="training-field">
+                        <label for="traineePhone">Phone / WhatsApp Number *</label>
+                        <input type="tel" id="traineePhone" name="traineePhone" class="training-input"
+                            placeholder="10-digit mobile number (e.g. 9876543210)" inputmode="tel" autocomplete="tel" required>
+                    </div>
+
+                    <div class="training-field">
+                        <label>Experience Level *</label>
+                        <div class="experience-toggle-group" role="radiogroup" aria-label="Experience Level">
+                            <label class="exp-option">
+                                <input type="radio" name="traineeExperience" value="Fresher" checked>
+                                <span><i class="fa-solid fa-seedling" aria-hidden="true"></i> Fresher</span>
+                            </label>
+                            <label class="exp-option">
+                                <input type="radio" name="traineeExperience" value="Experienced">
+                                <span><i class="fa-solid fa-award" aria-hidden="true"></i> Experienced</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="training-form-error" id="trainingFormError" role="alert"></div>
+
+                    <button type="submit" class="training-submit-btn">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span>Send Details on WhatsApp</span>
+                    </button>
+
+                    <div class="training-modal-footer-links">
+                        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Sector 70, S.A.S Nagar (Mohali)</span>
+                        <a href="tel:+917015027886" class="training-call-link">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i> Call +91 7015027886
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Interactive Logic: 4-Slide Carousel, Swipe, Menu Filters, FAQs (/mobilefirst /accessibility) -->
     <script>
         (function () {
@@ -2981,6 +3459,110 @@
                 }
             });
 
+        })();
+    </script>
+
+    <!-- Training Program Modal & WhatsApp Submission Logic -->
+    <script>
+        (function () {
+            'use strict';
+
+            const modal = document.getElementById('trainingModal');
+            const openBtn = document.getElementById('openTrainingModalBtn');
+            const closeBtn = document.getElementById('closeTrainingModalBtn');
+            const form = document.getElementById('trainingApplicationForm');
+            const nameInput = document.getElementById('traineeName');
+            const phoneInput = document.getElementById('traineePhone');
+            const errorBox = document.getElementById('trainingFormError');
+
+            if (!modal || !form) return;
+
+            function openTrainingModal() {
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeTrainingModal() {
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            // Open automatically when a visitor lands on the site
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => {
+                    setTimeout(openTrainingModal, 500);
+                });
+            } else {
+                setTimeout(openTrainingModal, 500);
+            }
+
+            if (openBtn) {
+                openBtn.addEventListener('click', openTrainingModal);
+            }
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeTrainingModal);
+            }
+
+            // Close when clicking backdrop outside the dialog card
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeTrainingModal();
+                }
+            });
+
+            // Close on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                    closeTrainingModal();
+                }
+            });
+
+            // Send applicant details to Salon WhatsApp on submit
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = nameInput ? nameInput.value.trim() : '';
+                const rawPhone = phoneInput ? phoneInput.value.trim() : '';
+                const digitsOnly = rawPhone.replace(/\D/g, '');
+                const selectedExp = form.querySelector('input[name="traineeExperience"]:checked');
+                const experience = selectedExp ? selectedExp.value : 'Fresher';
+
+                if (!name) {
+                    errorBox.textContent = 'Please enter your full name.';
+                    errorBox.classList.add('is-visible');
+                    if (nameInput) nameInput.focus();
+                    return;
+                }
+
+                if (digitsOnly.length < 10) {
+                    errorBox.textContent = 'Please enter a valid 10-digit phone number.';
+                    errorBox.classList.add('is-visible');
+                    if (phoneInput) phoneInput.focus();
+                    return;
+                }
+
+                errorBox.classList.remove('is-visible');
+
+                const message = [
+                    'Hello The Bunny Luxury Hair & Beauty Studio!',
+                    'I want to apply for the *FREE 3-Month Hair & Beauty Salon Training + Paid Job Opportunity* program:',
+                    '',
+                    '*Name:* ' + name,
+                    '*Phone Number:* ' + rawPhone,
+                    '*Experience Level:* ' + experience,
+                    '',
+                    'Please share batch timings and next steps.'
+                ].join('\n');
+
+                const whatsappUrl = 'https://wa.me/917015027886?text=' + encodeURIComponent(message);
+                const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                if (!opened) {
+                    window.location.href = whatsappUrl;
+                }
+            });
         })();
     </script>
 
