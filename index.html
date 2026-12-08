@@ -1166,6 +1166,15 @@
             margin-right: 8px;
         }
 
+        .offer-card li .price {
+            font-weight: 900;
+            color: #9a6d1a;
+            white-space: nowrap;
+            font-family: 'Cinzel', serif;
+            font-size: 0.96rem;
+            flex-shrink: 0;
+        }
+
         .card-action-wrap {
             margin-top: 16px;
             padding-top: 14px;
@@ -1763,31 +1772,120 @@
         }
 
         @media (max-width: 768px) {
+            html,
             body {
-                padding-bottom: 74px; /* Space for fixed mobile bottom nav */
+                overflow-x: clip;
+                max-width: 100%;
             }
 
+            body {
+                padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); /* Space for iPhone bottom dock */
+            }
+
+            /* Compact Top Announcement Strip for iPhone 16 */
+            .offer-strip {
+                padding: 7px 10px;
+                font-size: 0.62rem;
+                letter-spacing: 0.5px;
+                gap: 4px 8px;
+                line-height: 1.35;
+            }
+
+            .offer-tag {
+                display: none;
+            }
+
+            /* Clean Single-Row Mobile App Header */
             header {
-                padding: 10px 14px;
+                padding: 9px 14px;
+                gap: 10px;
             }
 
-            nav {
-                gap: 8px;
+            .logo-container {
+                gap: 9px;
+                min-width: 0;
+                flex: 1;
             }
 
-            nav a {
-                font-size: 0.68rem;
-                padding: 5px 3px;
+            .logo-img-wrap {
+                width: 40px;
+                height: 40px;
+            }
+
+            .logo-text {
+                min-width: 0;
+            }
+
+            .logo-text h1 {
+                font-size: 1.06rem;
+                letter-spacing: 1.3px;
+            }
+
+            .logo-text p {
+                display: block;
+                font-size: 0.52rem;
+                letter-spacing: 1.1px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            header nav {
+                gap: 0;
+                flex-shrink: 0;
+            }
+
+            /* Hide desktop multi-links on mobile since bottom dock provides 1-tap navigation */
+            header nav a:not(.nav-cta-btn) {
+                display: none;
             }
 
             .nav-cta-btn {
-                display: none; /* Replaced by sticky bottom bar */
+                display: inline-flex !important;
+                padding: 8px 13px !important;
+                font-size: 0.68rem !important;
+                white-space: nowrap;
+                gap: 5px;
+            }
+
+            /* Hero & Carousel Mobile Optimization (393px iPhone 16) */
+            .hero {
+                padding: 12px 12px 28px;
+            }
+
+            .banner-showcase {
+                margin: 0 auto 22px;
+            }
+
+            .carousel-container {
+                border-radius: 14px;
+                box-shadow: 0 10px 28px rgba(128, 14, 36, 0.14);
+            }
+
+            .slide-pill-badge {
+                top: 8px;
+                left: 8px;
+                padding: 4px 9px;
+                font-size: 0.54rem;
+                letter-spacing: 0.5px;
+                gap: 5px;
+                max-width: calc(100% - 16px);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .slide-pill-badge .dot-live {
+                width: 6px;
+                height: 6px;
+                flex-shrink: 0;
             }
 
             .carousel-btn {
-                width: 34px;
-                height: 34px;
-                font-size: 0.8rem;
+                width: 28px;
+                height: 28px;
+                font-size: 0.7rem;
+                background: rgba(255, 255, 255, 0.9);
             }
 
             .carousel-btn.prev {
@@ -1798,113 +1896,444 @@
                 right: 6px;
             }
 
-            .hero {
-                padding: 18px 12px 36px;
+            .carousel-dots {
+                bottom: 8px;
+                gap: 5px;
+            }
+
+            .carousel-dot {
+                width: 7px;
+                height: 7px;
+            }
+
+            .carousel-dot.active {
+                width: 20px;
+            }
+
+            /* 2x2 Grid Banner Switcher Pills for Crisp iPhone 16 Fit */
+            .banner-tabs {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                margin-top: 12px;
+            }
+
+            .banner-tab-pill {
+                width: 100%;
+                justify-content: center;
+                padding: 9px 8px;
+                font-size: 0.66rem;
+                gap: 5px;
+                border-radius: 10px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            /* Hero Copy & 2+1 Thumb-Friendly CTA Grid */
+            .hero-badge-festive {
+                font-size: 0.58rem;
+                letter-spacing: 0.8px;
+                padding: 5px 12px;
+                gap: 6px;
+                margin-bottom: 10px;
+                max-width: 100%;
             }
 
             .hero h2 {
-                font-size: 1.95rem;
+                font-size: 1.65rem;
+                line-height: 1.22;
+                letter-spacing: 0.6px;
+                margin: 6px 0 10px;
+            }
+
+            .hero p {
+                font-size: 0.84rem;
+                line-height: 1.55;
+                margin-bottom: 18px;
+                padding: 0 4px;
             }
 
             .cta-group {
-                flex-direction: column;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
                 width: 100%;
-                max-width: 380px;
-                margin: 20px auto 0;
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .cta-group .btn:last-child {
+                grid-column: 1 / -1;
             }
 
             .btn {
                 width: 100%;
+                padding: 12px 10px;
+                font-size: 0.72rem;
+                letter-spacing: 0.5px;
+                min-height: 46px;
+                border-radius: 10px;
+                gap: 6px;
+            }
+
+            /* Highlights Ribbon */
+            .features-container {
+                padding: 14px 0;
+            }
+
+            .features-bar {
+                padding: 2px 12px 4px;
+                gap: 8px;
+            }
+
+            .feature-item {
+                padding: 8px 13px;
+                font-size: 0.68rem;
+                gap: 7px;
+            }
+
+            .feature-item i {
+                font-size: 0.95rem;
+            }
+
+            /* Sections & Offer Cards */
+            .festival-hub {
+                margin: 32px auto 18px;
+                padding: 0 12px;
+            }
+
+            .section-intro {
+                margin-bottom: 20px;
+            }
+
+            .section-tag {
+                font-size: 0.64rem;
+                letter-spacing: 1.1px;
+            }
+
+            .section-intro h3 {
+                font-size: 1.55rem;
+                line-height: 1.22;
+            }
+
+            .section-intro p {
+                font-size: 0.82rem;
+                line-height: 1.55;
             }
 
             .section-banner-feature {
-                margin-bottom: 22px;
-                border-radius: var(--radius-sm);
+                margin-bottom: 20px;
+                border-radius: 12px;
             }
 
             .banner-overlay-cta {
-                font-size: 0.64rem;
-                padding: 6px 12px;
+                font-size: 0.6rem;
+                padding: 5px 10px;
                 bottom: 8px;
                 right: 8px;
+                gap: 5px;
+            }
+
+            .offer-grid {
+                gap: 16px;
+            }
+
+            .offer-card {
+                padding: 18px 15px;
+                border-radius: 14px;
+            }
+
+            .offer-card-header {
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+                margin-bottom: 8px;
+            }
+
+            .offer-card h4 {
+                font-size: 1.05rem;
+            }
+
+            .offer-badge-pill {
+                font-size: 0.58rem;
+                padding: 3px 8px;
+            }
+
+            .offer-price-row {
+                flex-wrap: wrap;
+                gap: 8px;
+                margin: 6px 0 10px;
+            }
+
+            .current-price {
+                font-size: 1.38rem;
+            }
+
+            .offer-card li {
+                font-size: 0.8rem;
+                padding: 8px 0;
+                gap: 8px;
+            }
+
+            .btn-card-book {
+                font-size: 0.7rem;
+                padding: 10px 10px;
+            }
+
+            /* Upcoming Festivals Mobile */
+            .upcoming-festivals-section {
+                padding: 36px 12px;
             }
 
             .festival-timeline-grid {
                 grid-template-columns: 1fr;
+                gap: 14px;
+                margin-top: 22px;
             }
 
-            /* Mobile Bottom Sticky Bar */
+            .festival-card {
+                padding: 18px 16px;
+                border-radius: 14px;
+            }
+
+            .festival-services-tags {
+                gap: 5px;
+                margin-bottom: 14px;
+            }
+
+            /* Luxury Salon Menu Mobile */
+            .container {
+                margin: 34px auto 28px;
+                padding: 0 12px;
+            }
+
+            .menu-filter-nav {
+                padding: 4px 2px 16px;
+                margin-bottom: 8px;
+                gap: 7px;
+                scroll-snap-type: x proximity;
+            }
+
+            .filter-pill {
+                padding: 8px 14px;
+                font-size: 0.7rem;
+                scroll-snap-align: start;
+            }
+
+            .menu-grid {
+                gap: 16px;
+            }
+
+            .category-card {
+                padding: 18px 15px;
+                border-radius: 14px;
+            }
+
+            .category-title-wrapper {
+                padding-bottom: 10px;
+                margin-bottom: 14px;
+                gap: 9px;
+            }
+
+            .category-title {
+                font-size: 0.94rem;
+                letter-spacing: 0.6px;
+            }
+
+            .services-list {
+                gap: 14px;
+            }
+
+            .service-main {
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .service-name {
+                font-size: 0.84rem;
+                flex: 1;
+                line-height: 1.35;
+            }
+
+            .service-dots {
+                display: none;
+            }
+
+            .service-price {
+                font-size: 0.84rem;
+                flex-shrink: 0;
+            }
+
+            .service-desc {
+                font-size: 0.73rem;
+                line-height: 1.45;
+                margin-top: 3px;
+            }
+
+            /* Why Choose, FAQ & Contact Mobile */
+            .why-choose-section {
+                padding: 36px 12px;
+            }
+
+            .why-grid {
+                gap: 14px;
+                margin-top: 22px;
+            }
+
+            .why-card {
+                padding: 20px 16px;
+                border-radius: 14px;
+            }
+
+            .faq-section {
+                margin: 36px auto;
+                padding: 0 12px;
+            }
+
+            .faq-list {
+                gap: 10px;
+                margin-top: 20px;
+            }
+
+            .faq-question {
+                padding: 14px 15px;
+                font-size: 0.84rem;
+                gap: 10px;
+            }
+
+            .faq-answer {
+                padding: 0 15px 14px;
+                font-size: 0.8rem;
+            }
+
+            .info-section {
+                padding: 36px 12px 28px;
+            }
+
+            .info-container {
+                gap: 16px;
+            }
+
+            .info-box {
+                padding: 20px 16px;
+                border-radius: 14px;
+            }
+
+            .contact-quick-btns {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .contact-pill-btn {
+                justify-content: center;
+                width: 100%;
+                padding: 9px 10px;
+                font-size: 0.72rem;
+            }
+
+            footer {
+                padding: 26px 14px;
+                font-size: 0.72rem;
+            }
+
+            /* iPhone 16 Native-Style Bottom Sticky Action Dock */
             .mobile-bottom-bar {
                 position: fixed;
                 bottom: 0;
                 left: 0;
                 right: 0;
-                background: rgba(255, 255, 255, 0.98);
-                backdrop-filter: blur(18px);
-                -webkit-backdrop-filter: blur(18px);
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
                 border-top: 1px solid var(--line);
-                display: flex;
-                justify-content: space-around;
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
                 align-items: center;
-                padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+                gap: 2px;
+                padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
                 z-index: 1200;
-                box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+                box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.09);
             }
 
             .mobile-bottom-bar .bottom-btn {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
+                justify-content: center;
                 gap: 3px;
                 color: var(--ink);
-                font-size: 0.64rem;
-                font-weight: 700;
+                font-size: 0.56rem;
+                font-weight: 800;
                 text-transform: uppercase;
-                letter-spacing: 0.4px;
-                padding: 4px 6px;
-                border-radius: 8px;
+                letter-spacing: 0.2px;
+                padding: 6px 2px;
+                border-radius: 10px;
+                white-space: nowrap;
+                min-width: 0;
                 transition: all 0.2s;
             }
 
             .mobile-bottom-bar .bottom-btn i {
-                font-size: 1.15rem;
+                font-size: 1.05rem;
                 color: var(--gold);
             }
 
             .mobile-bottom-bar .bottom-btn.call-primary {
                 background: linear-gradient(135deg, var(--red), var(--red-festive));
                 color: #fff;
-                padding: 8px 14px;
-                border-radius: 25px;
-                box-shadow: 0 4px 14px rgba(179, 38, 62, 0.35);
+                padding: 6px 4px;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(179, 38, 62, 0.32);
             }
 
             .mobile-bottom-bar .bottom-btn.call-primary i {
                 color: #fff;
             }
+
+            /* Prevent iOS Safari Auto-Zoom on Inputs */
+            .training-input {
+                font-size: 16px;
+            }
+
+            .training-modal-backdrop {
+                padding: max(12px, env(safe-area-inset-top, 12px)) 12px max(16px, env(safe-area-inset-bottom, 16px));
+            }
+
+            .training-modal-dialog {
+                max-height: 88dvh;
+                border-radius: 18px;
+            }
         }
 
         @media (max-width: 480px) {
             .logo-text p {
-                display: none;
+                font-size: 0.5rem;
+                letter-spacing: 0.8px;
             }
 
-            .banner-tab-pill {
-                padding: 6px 12px;
-                font-size: 0.68rem;
+            .mobile-bottom-bar .bottom-btn {
+                font-size: 0.53rem;
             }
 
-            .category-card,
-            .offer-card {
-                padding: 20px 16px;
+            .training-modal-header h2 {
+                font-size: 1.04rem;
             }
 
-            .service-name {
-                font-size: 0.85rem;
+            .training-intro {
+                font-size: 0.79rem;
+                margin-bottom: 11px;
             }
 
-            .service-price {
-                font-size: 0.82rem;
+            .training-perks li {
+                font-size: 0.76rem;
+                padding: 8px 10px;
+            }
+
+            .training-seats-note {
+                font-size: 0.72rem;
+                margin-bottom: 12px;
             }
         }
 
@@ -1956,10 +2385,10 @@
 
         @media (max-width: 768px) {
             .training-fab {
-                bottom: 84px;
+                bottom: calc(74px + env(safe-area-inset-bottom, 0px));
                 right: 12px;
-                padding: 9px 14px;
-                font-size: 0.68rem;
+                padding: 9px 13px;
+                font-size: 0.67rem;
             }
         }
 
@@ -2422,7 +2851,7 @@
         <!-- Hero Copy & Calls-To-Action (/uxcopy /searchintent) -->
         <div class="hero-content">
             <span class="hero-badge-festive">
-                <i class="fa-solid fa-sparkles text-red" aria-hidden="true"></i>
+                <i class="fa-solid fa-wand-magic-sparkles text-red" aria-hidden="true"></i>
                 Holiday Season 2026 - 2027 • Sector 70 Mohali
             </span>
             <h2 class="serif">Sleigh The Season. <span class="gold">Sparkle Into 2027.</span> ✨</h2>
@@ -2453,7 +2882,7 @@
                 <span>Up to 30% Christmas OFF</span>
             </div>
             <div class="feature-item">
-                <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                 <span>Flat 27% NYE Savings</span>
             </div>
             <div class="feature-item">
@@ -2810,7 +3239,7 @@
             <!-- Category: Hair Treatments -->
             <div class="category-card" data-category="treatments">
                 <div class="category-title-wrapper">
-                    <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                     <h4 class="category-title">Advanced Hair Treatments</h4>
                 </div>
                 <div class="services-list">
@@ -3049,7 +3478,7 @@
                     <p>We strictly utilize authentic international formulations from L'Oréal Professionnel, Schwarzkopf, Olaplex, and Casmara.</p>
                 </div>
                 <div class="why-card">
-                    <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                     <h4>Hospital-Grade Hygiene</h4>
                     <p>Sanitized single-use disposables, UV-sterilized clippers, and spotless styling bays ensure utmost peace of mind.</p>
                 </div>
@@ -3188,7 +3617,7 @@
             <span>Offers</span>
         </a>
         <a href="#upcoming-festivals" class="bottom-btn" aria-label="View upcoming festivals calendar">
-            <i class="fa-solid fa-calendar-star" style="color:var(--gold);" aria-hidden="true"></i>
+            <i class="fa-solid fa-calendar-days" style="color:var(--gold);" aria-hidden="true"></i>
             <span>Festivals</span>
         </a>
         <a href="#services" class="bottom-btn" aria-label="View full salon menu">
@@ -3213,7 +3642,7 @@
         <div class="training-modal-dialog">
             <div class="training-modal-header">
                 <span class="training-modal-pill">
-                    <i class="fa-solid fa-sparkles" aria-hidden="true"></i> Golden Career Opportunity • Sector 70 Mohali
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Golden Career Opportunity • Sector 70 Mohali
                 </span>
                 <h2 id="trainingModalTitle">FREE 3-Month Hair &amp; Beauty Salon Training + Paid Job Opportunity! ✨</h2>
                 <button type="button" class="training-modal-close" id="closeTrainingModalBtn" aria-label="Close training program dialog">
